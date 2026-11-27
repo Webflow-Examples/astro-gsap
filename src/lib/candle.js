@@ -13,30 +13,56 @@ function initCandleGame() {
   const glow = document.getElementById('cs-glow');
   const prompt = document.getElementById('candle-prompt');
   const msg = document.getElementById('candle-lit-msg');
+  const lightBtn = document.getElementById('light-candle-btn');
   if (!candle || !target) return;
 
   let lit = false;
   let draggable = null;
 
   const mm = gsap.matchMedia();
+
+  // Reduced motion: show lit candle immediately
+  mm.add('(prefers-reduced-motion: reduce)', () => {
+    if (candle) {
+      gsap.set(candle, { x: 0, y: 0 });
+      gsap.set(target, { opacity: 1 });
+    }
+    if (flame) gsap.set(flame, { opacity: 1, scale: 1 });
+    if (glow) gsap.set(glow, { opacity: 1, scale: 1 });
+    if (prompt) prompt.classList.add('d-none');
+    if (msg) msg.classList.remove('d-none');
+    if (lightBtn) lightBtn.style.display = 'none';
+    lit = true;
+    startFlicker();
+  });
+
+  // Full interaction for users without reduced motion
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     ScrollTrigger.create({
-      trigger: '#donate',
-      start: 'top 80%',
+      trigger: '#candle',
+      start: 'top 70%',
       once: true,
-      onEnter: enableDragging,
+      onEnter: enableInteraction,
     });
   });
 
-  function enableDragging() {
-    if (lit || draggable) return;
+  function enableInteraction() {
+    if (lit) return;
+
+    // Enable drag
     draggable = Draggable.create(candle, {
       type: 'x,y',
       edgeResistance: 0.65,
-      bounds: { minX: -70, maxX: 30, minY: -80, maxY: 20 },
+      bounds: { minX: -80, maxX: 40, minY: -90, maxY: 30 },
       inertia: true,
       onDragEnd: checkDrop,
     })[0];
+
+    // Touch/keyboard fallback button
+    if (lightBtn) {
+      lightBtn.addEventListener('click', snapAndIgnite);
+      lightBtn.style.display = 'inline-flex';
+    }
   }
 
   function checkDrop() {
@@ -55,20 +81,25 @@ function initCandleGame() {
   }
 
   function snapAndIgnite() {
+    if (lit) return;
     lit = true;
-    draggable.disable();
+
+    if (draggable) draggable.disable();
+    if (lightBtn) lightBtn.style.display = 'none';
 
     const cr = candle.getBoundingClientRect();
     const tr = target.getBoundingClientRect();
     const dx = (tr.left + tr.width / 2) - (cr.left + cr.width / 2);
     const dy = (tr.top + tr.height / 2) - (cr.top + cr.height / 2);
-    const nx = draggable.x + dx;
-    const ny = draggable.y + dy;
+    const nx = draggable ? draggable.x + dx : 0;
+    const ny = draggable ? draggable.y + dy : 0;
 
-    const tl = gsap.timeline();
-    tl.to(candle, { x: nx, y: ny, duration: 0.3, ease: 'back.out(2)' })
-      .to(flame, { opacity: 1, scale: 1, duration: 0.15 }, '+=0.05')
-      .to(glow, { opacity: 1, scale: 1, duration: 0.25 }, '-=0.1')
+    const tl = gsap.timeline({
+      defaults: { ease: 'var(--ease)' },
+    });
+    tl.to(candle, { x: nx, y: ny, duration: 0.4, ease: 'back.out(1.5)' })
+      .to(flame, { opacity: 1, scale: 1, duration: 0.2 }, '+=0.05')
+      .to(glow, { opacity: 1, scale: 1, duration: 0.3 }, '-=0.1')
       .call(startFlicker);
 
     if (prompt) prompt.classList.add('d-none');

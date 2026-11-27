@@ -2,6 +2,176 @@
 @import "bootstrap/scss/bootstrap";
 @import "animations";
 @import "base";
+@import "hero";
+
+:root {
+  // Duration ladder
+  --dur-ui: 500ms;
+  --dur-color: 700ms;
+  --dur-media: 1800ms;
+
+  // Easing
+  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  // Hero type scale
+  --fs-display: clamp(3rem, 9vw, 8rem);
+
+  // Scrim over media with text
+  --scrim: linear-gradient(rgba(8,17,31,.7), rgba(8,17,31,.3));
+
+  // Shadows
+  --shadow-hero: 0 8px 32px rgba(0,0,0,.4);
+  --shadow-feature: 0 4px 24px rgba(0,0,0,.3), inset 0 0 0 1px rgba(244,237,224,.06);
+  --shadow-card: 0 2px 8px rgba(0,0,0,.2);
+  --shadow-card-hover: 0 8px 24px rgba(0,0,0,.35);
+  --shadow-btn: 0 4px 16px rgba(212,175,55,.25);
+  --shadow-btn-hover: 0 8px 24px rgba(212,175,55,.4);
+
+  // Paper grain
+  --grain-opacity: 0.025;
+}
+
+// Paper grain overlay
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: var(--grain-opacity);
+  pointer-events: none;
+  z-index: 9999;
+}
+
+// Gridlines — desktop only
+@media (min-width: 992px) {
+  .gridlines {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9998;
+    overflow: hidden;
+  }
+  .gridlines::before,
+  .gridlines::after,
+  .gridlines span::before,
+  .gridlines span::after {
+    content: '';
+    position: absolute;
+    background: rgba(244,237,224,.12);
+  }
+  .gridlines::before { top: 0; left: 50%; width: 1px; height: 100%; transform: translateX(-50%); }
+  .gridlines::after  { top: 50%; left: 0; width: 100%; height: 1px; transform: translateY(-50%); }
+  .gridlines span::before { top: 0; left: 25%; width: 1px; height: 100%; }
+  .gridlines span::after  { top: 0; left: 75%; width: 1px; height: 100%; }
+}
+
+// Editorial image frame
+.img-editorial {
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  box-shadow: var(--shadow-feature);
+  filter: grayscale(1) sepia(0.15) contrast(1.1) brightness(0.9) hue-rotate(-10deg) saturate(0.85);
+  width: 100%;
+  height: auto;
+}
+
+.img-editorial-landscape {
+  aspect-ratio: 21/9;
+  object-fit: cover;
+  box-shadow: var(--shadow-feature);
+  filter: grayscale(1) sepia(0.15) contrast(1.1) brightness(0.9) hue-rotate(-10deg) saturate(0.85);
+  width: 100%;
+  height: auto;
+}
+
+// Decorative rule line
+.rule {
+  width: 2.5rem;
+  height: 1px;
+  background: $primary;
+  margin-bottom: 0.75rem;
+}
+
+// Label utility
+.label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: $secondary;
+}
+
+.label-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+// Gold italic emphasis word
+.em-gold {
+  font-style: italic;
+  color: $primary;
+}
+
+// Micro text
+.micro {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+// Drop cap
+.drop-cap::first-letter {
+  float: left;
+  font-family: var(--headings);
+  font-size: 4.5rem;
+  line-height: 0.8;
+  padding-right: 0.1em;
+  color: $primary;
+}
+
+// Container wide
+.container-wide {
+  max-width: 1600px;
+  margin-inline: auto;
+}
+
+// Section rhythm helpers
+.section-dark {
+  background-color: $body-bg;
+}
+
+.section-darker {
+  background-color: $dark;
+}
+
+.section-divider {
+  border-top: 1px solid $border-color;
+}
+
+// Sticky panel layout
+.sticky-panel {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+// Pinned scene layout
+.pinned-scene {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.pinned-scene-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-inline: 5vw;
+}
 
 .max-w-prose {
   max-width: 65ch;
@@ -15,143 +185,54 @@
 .divider {
   width: 120px;
   height: 1px;
-  background-color: shade-color($primary, 30%);
+  background-color: $primary;
   margin-inline: auto;
+  opacity: 0.3;
 }
 
-// Surfaces: Light-shaft oculus overlay
-@keyframes light-shaft {
-
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-
-  50% {
-    transform: translateX(-50%);
-  }
-}
-
-.hero {
-  z-index: 1;
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    width: 200%;
-    z-index: -1;
-    background: linear-gradient(135deg, rgba($body-bg, 0.9) 0%, rgba($primary, 0.2) 50%, rgba($body-bg, 0.9) 100%);
-    animation: light-shaft 15s infinite ease-in-out;
-  }
-}
-
-.hero-bg {
-  position: absolute;
-  inset: -30%; // extra space for parallax scrub
-  width: 160%; // compensate inset for object-fit cover
-  height: 160%;
-  object-fit: cover;
-  object-position: center;
-  z-index: -3;
-}
-
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba($body-bg, 0.5);
-  z-index: -3;
-  pointer-events: none;
-}
-
-// Ambient drift — slow idle movement before user scrolls (same technique as light-shaft)
-@keyframes hero-drift {
-
-  0%,
-  100% {
-    transform: scale(1) translate(0, 0);
-  }
-
-  50% {
-    transform: scale(1.03) translate(-0.5%, 0.3%);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero-bg {
-    animation: hero-drift 25s infinite ease-in-out;
-  }
-}
-
-.hero-arch {
-  position: absolute;
-  bottom: -20%;
-  left: 0;
-  width: 100%;
-  height: 80%;
-  background: linear-gradient(to top, rgba($body-bg, 1) 10%, rgba($body-bg, 0) 100%);
-  z-index: -2;
-  pointer-events: none;
-}
-.native-parallax {
-  will-change: transform;
-}
-
-// Surfaces: Section Header Halos
-h2[data-reveal-halo] {
-  position: relative;
-  display: inline-block;
-  --halo-opacity: 0; // GSAP transition hook
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 200%;
-    height: 150%;
-    background: radial-gradient(circle, rgba($primary, 0.08) 0%, transparent 65%);
-    z-index: -1;
-    opacity: var(--halo-opacity);
-    pointer-events: none;
-    border-radius: 100%;
-  }
-}
-
-// Stat callout blocks — large gold numeral + small caption
+// Stat blocks — updated for new design
 .stat-block {
+  text-align: center;
+
   .scramble-text {
     display: block;
     font-family: var(--headings);
-    font-weight: $headings-font-weight;
+    font-weight: 300;
+    font-size: clamp(3rem, 8vw, 5rem);
+    color: $primary;
+    line-height: 1;
+    margin-bottom: 0.5rem;
   }
 
   small {
     display: block;
-    opacity: 0.75;
+    font-size: 0.875rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: $secondary;
   }
 }
 
-// 3D perspective container for card tilt
-.perspective-parent {
-  perspective: 800px;
-}
-
-// Surfaces:
+// Card surfaces — updated
 .stained-glass {
-  background-color: rgba($secondary, 0.4);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba($primary, 0.2);
+  background-color: transparent;
+  border-top: 1px solid $border-color;
+  padding: 2.5rem;
 }
 
 .gold-glass {
-  background-color: rgba($primary, 0.04);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba($primary, 0.2) !important;
+  background-color: transparent;
+  border-top: 4px solid $primary;
+  padding: 2.5rem;
 }
 
-// Signature moment
+.card-title {
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+  margin-bottom: 1rem;
+}
+
+// Candle game — keep existing but ensure it works with new tokens
 .candle-game {
   user-select: none;
 }
@@ -285,6 +366,9 @@ h2[data-reveal-halo] {
 
 .cs-done {
   font-size: 0.85rem;
+  color: $primary;
+  text-align: center;
+  margin-top: 1rem;
 }
 
 // Back to top
@@ -295,4 +379,9 @@ h2[data-reveal-halo] {
   visibility: hidden;
   width: 44px;
   height: 44px;
+  z-index: 1000;
+}
+
+.back-to-top.visible {
+  visibility: visible;
 }

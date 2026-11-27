@@ -1,307 +1,297 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import LifeCard from "../components/LifeCard.astro";
-import { BookOpen, Hammer, Moon, Link } from "@lucide/astro";
+import { Link } from "@lucide/astro";
 ---
 
 <Layout>
-  <header
-    class="hero min-vh-100 d-flex flex-column justify-content-center text-center px-3 position-relative overflow-hidden"
-  >
-    <picture>
-      <source
-        srcset="/banner-2700.avif"
-        media="(min-width: 1200px)"
-        type="image/avif"
-      />
-      <img
-        src="/banner-887.avif"
-        alt=""
-        class="hero-bg native-parallax"
-        data-speed="0.4"
-        fetchpriority="high"
-        decoding="async"
-      />
-    </picture>
+  <!-- Beat 1: Arrival -->
+  <header class="hero" id="arrival">
+    <img
+      src="/banner-2700.avif"
+      alt=""
+      class="hero-bg native-parallax"
+      data-speed="0.4"
+      fetchpriority="high"
+      decoding="async"
+    />
     <div class="hero-overlay"></div>
-    <div class="hero-bg native-parallax" data-speed="0.4"></div>
     <div class="hero-arch native-parallax" data-speed="0.1"></div>
-    <div
-      class="container position-relative z-3 native-parallax"
-      data-speed="-0.2"
-    >
-      <h1 class="display-1" data-reveal>Kirikla Klooster</h1>
-      <h2 data-reveal>The only Orthodox men's monastery in Estonia</h2>
-      <p class="lead py-3 max-w-prose mx-auto" data-reveal>
-        A living place of prayer, work, and monastic community, rooted in the
-        tradition of Mount Athos.
-      </p>
-      <div
-        class="d-flex flex-column flex-sm-row justify-content-center gap-3"
-        data-reveal
-      >
-        <a href="#donate" class="btn btn-primary px-4 py-2"
-          >Support the Monastery</a
-        >
-        <a href="#visiting" class="btn btn-outline-light px-4 py-2"
-          >Visit the Monastery</a
-        >
+
+    <div class="container-wide position-relative z-3 py-5 px-3">
+      <div class="scroll-animate" style="animation-delay: 0ms;">
+        <h1>Kirikla Klooster</h1>
       </div>
+      <div class="scroll-animate" style="animation-delay: 200ms;">
+        <h2>The only Orthodox men's monastery in Estonia</h2>
+      </div>
+      <div class="scroll-animate" style="animation-delay: 400ms;">
+        <p class="lead">A living place of prayer, work, and monastic community, rooted in the tradition of Mount Athos.</p>
+      </div>
+      <div class="scroll-animate d-flex flex-column flex-sm-row justify-content-center gap-3" style="animation-delay: 600ms;">
+        <a href="#ask" class="btn btn-dark px-4 py-2">Support the Brotherhood</a>
+        <a href="#visiting" class="btn btn-outline-light px-4 py-2">Visit the Monastery</a>
+      </div>
+    </div>
+
+    <!-- Scroll hint -->
+    <div class="position-absolute bottom-0 start-50 translate-middle-x mb-4 scroll-animate" style="animation-delay: 800ms;">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-white-50" style="animation: bounce 2s infinite;">
+        <path d="M12 5v14M19 12l-7 7-7-7"/>
+      </svg>
     </div>
   </header>
 
-  <main class="container max-w-content py-5 my-5" id="main-content">
-    <section id="intro" class="fs-5 text-center mb-5" data-reveal>
-      <p>
-        Kirikla Monastery was founded in <strong>2025</strong> under the guidance
-        of Bishop Damaskinos of Haapsalu, a member of the brotherhood of Xenophontos
-        Monastery on Mount Athos. The monastery is home to a small brotherhood of
-        monks who have dedicated their lives to prayer and service to God.
-      </p>
-      <p>
-        Visitors, pilgrims, and friends of the monastery are always welcome.
-      </p>
-    </section>
-
-    <div class="divider"></div>
-
-    <section id="history" class="py-5 my-4 text-center lh-lg">
-      <h2 class="display-2 mb-4" data-reveal-halo>Our History</h2>
-      <p class="text-start" data-reveal>
-        For centuries, the Petseri (Pskov-Pechory) Monastery served as the
-        spiritual center of Estonia's Orthodox Christians. After independence,
-        the monastery remained on the Russian side of the border, and monastic
-        life within the Estonian Orthodox Church came to an end.
-      </p>
-      <p class="text-start" data-reveal>
-        In 2024, Hieromonk Damaskinos, a member of the brotherhood of
-        Xenophontos Monastery on Mount Athos, was elected Bishop of Haapsalu,
-        bringing with him a deep wish to establish a men's monastery and carry
-        the spiritual tradition of Mount Athos to Estonia.
-      </p>
-      <p class="text-start" data-reveal>
-        In 2026, entrepreneur Urmas Sõõrumaa's generosity gave the brotherhood a
-        home: a property in Kirikla, Harju County, <strong>40</strong> kilometres
-        from Tallinn. Until construction is complete, the brotherhood lives temporarily
-        at the nearby Üiso Farm, which now houses the monastery chapel and living
-        quarters.
-      </p>
-      <p class="text-start" data-reveal>
-        In 2025, the first monk of the brotherhood, Father Paisios, was
-        tonsured, ordained to the diaconate in 2026. A second brother has since
-        joined as a novice.
-      </p>
-      <p class="text-start" data-reveal>
-        <em
-          >We pray that God will bless the growth of this young brotherhood and
-          bring the monastery to completion.</em
-        >
-      </p>
-
-      <div class="row g-4 mt-4 justify-content-center">
-        <div class="col-6 col-md-4" data-reveal>
-          <div class="stat-block">
-            <span
-              class="scramble-text display-3 text-primary"
-              data-scramble="2025">2025</span
-            >
-            <small>Year founded</small>
-          </div>
-        </div>
-        <div class="col-6 col-md-4" data-reveal>
-          <div class="stat-block">
-            <span
-              class="scramble-text display-3 text-primary"
-              data-scramble="40">40</span
-            ><small>km</small>
-            <small>from Tallinn</small>
-          </div>
-        </div>
-        <div class="col-6 col-md-4" data-reveal>
-          <div class="stat-block">
-            <span class="scramble-text display-3 text-primary" data-scramble="2"
-              >2</span
-            >
-            <small>Brothers</small>
-          </div>
+  <main id="main-content">
+    <!-- Beat 2: Absence -->
+    <section class="pinned-scene relative" id="absence" style="min-height: 100svh;">
+      <img
+        src="/beat2-forest-mist.jpg"
+        alt="Dense evergreen trees emerging from thick grey mist on a mountain slope"
+        class="img-editorial-landscape native-parallax w-100 h-100"
+        style="position: absolute; inset: 0; object-fit: cover;"
+        data-speed="0.15"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="pinned-scene-content container-wide text-center">
+        <div class="scroll-animate" data-scroll-reveal="text">
+          <div class="rule mx-auto mb-4"></div>
+          <p class="fs-3 fw-light lh-lg max-w-prose mx-auto">
+            For a century, Estonia's monks had no home of their own.
+          </p>
         </div>
       </div>
     </section>
 
-    <div class="divider"></div>
-
-    <section id="life" class="py-5 my-4 text-center" data-reveal>
-      <h2 class="display-2 mb-4" data-reveal-halo>Life at the Monastery</h2>
-      <p class="text-center mb-5">
-        In a monastery, the day is divided into three parts: prayer, work, and
-        rest.
-      </p>
-
+    <!-- Beat 3: Turn (Pinned scene with scramble + line draw) -->
+    <section class="pinned-scene relative" id="turn" style="min-height: 100svh;">
       <img
-        src="https://images.unsplash.com/photo-1613906031335-d2f3fa3a4602?fm=jpg&q=10&w=1000&auto=format&fit=crop"
-        alt="Cathedral interior with gilded icons"
-        class="img-fluid rounded w-100 object-fit-cover mb-5 native-parallax"
-        width="1000"
-        height="400"
+        src="/beat3-monastery-chapel.jpg"
+        alt="Rila monastery, Bulgaria — Orthodox monastery architecture"
+        class="img-editorial-landscape native-parallax w-100 h-100"
+        style="position: absolute; inset: 0; object-fit: cover;"
         data-speed="0.1"
         loading="lazy"
         decoding="async"
       />
+      <div class="pinned-scene-content container-wide">
+        <div class="scroll-animate text-center" data-scroll-reveal="text">
+          <div class="rule mx-auto mb-4"></div>
+          <div class="row justify-content-center">
+            <div class="col-md-8">
+              <p class="fs-2 fw-light lh-lg">
+                <span class="scramble-text display-3 text-primary d-inline-block me-2" data-scramble="2025">2025</span>
+                <span class="text-white">A bishop from Mount Athos.</span>
+              </p>
+              <p class="fs-2 fw-light lh-lg mt-3">
+                Forty kilometres from Tallinn.
+              </p>
+            </div>
+          </div>
+        </div>
 
-      <div class="row g-4 mb-5 text-start perspective-parent">
-        <div class="col-md-4">
-          <LifeCard title="Prayer">
-            <BookOpen slot="icon" size={20} />
-            Both communal and private, practiced in one's own cell and in the earliest
-            hours of morning, when night is considered the best time to seek God.
-          </LifeCard>
-        </div>
-        <div class="col-md-4">
-          <LifeCard title="Work">
-            <Hammer slot="icon" size={20} />
-            Sustains the monastery and teaches the meaning of effort, from cleaning,
-            kitchen, and garden work to icon painting and construction.
-          </LifeCard>
-        </div>
-        <div class="col-md-4">
-          <LifeCard title="Rest">
-            <Moon slot="icon" size={20} />
-            Deliberately scarce. Monks rise at dawn, choosing prayer over comfort.
-          </LifeCard>
+        <!-- Animated line drawing -->
+        <div class="position-absolute bottom-0 start-50 translate-middle-x mb-5" style="width: 60%; max-width: 400px;">
+          <svg class="w-100" viewBox="0 0 400 2" preserveAspectRatio="none">
+            <path class="draw-line" d="M0 1 L400 1" stroke="#D4AF37" stroke-width="1" fill="none" stroke-dasharray="400" stroke-dashoffset="400"/>
+          </svg>
         </div>
       </div>
-
-      <p class="px-lg-5 text-center">
-        Kirikla Monastery is coenobitic, a communal life where no one holds
-        private property, and the monastery provides for all. The brotherhood is
-        like a family: bound by mutual love, obedience, and a shared calling
-        that traces its roots to Mount Athos.
-      </p>
     </section>
 
-    <div class="divider"></div>
+    <!-- Beat 4: Brotherhood (Sticky cross-fade panels) -->
+    <section class="relative" id="brotherhood">
+      <div class="container-wide py-5 px-3">
+        <div class="text-center mb-5 scroll-animate">
+          <div class="rule mx-auto mb-4"></div>
+          <h2 class="display-2 fw-light">Prayer. Work. Rest.</h2>
+          <p class="lead mt-3 text-secondary">Two brothers, and room for more.</p>
+        </div>
 
-    <section id="visiting" class="py-5 my-4 text-center" data-reveal>
-      <h2 class="display-2" data-reveal-halo>Visiting</h2>
-      <p class="max-w-prose mx-auto">
-        Monasteries are places of spiritual retreat. You are welcome to come and
-        see the chapel, enjoy the surroundings, or simply rest for a while. The
-        monastery does not yet have regular opening hours, but we are always
-        glad to welcome visitors by prior arrangement.
-      </p>
+        <div class="sticky-panels-container row g-0" id="sticky-panels">
+          <!-- Panel 1: Prayer -->
+          <div class="col-12 col-lg-4 sticky-panel" data-panel="0">
+            <img
+              src="/beat4a-icons-candles.jpg"
+              alt="Lit candles on a golden candelabra in a church"
+              class="img-editorial w-100 h-100"
+              style="object-fit: cover;"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="p-5 p-lg-6 text-center d-flex flex-column justify-content-center h-100">
+              <div class="rule mx-auto mb-4"></div>
+              <h3 class="h2 fw-light">Prayer</h3>
+              <p class="mt-3 lh-lg">Both communal and private, practiced in one's own cell and in the earliest hours of morning, when night is considered the best time to seek God.</p>
+            </div>
+          </div>
+
+          <!-- Panel 2: Work -->
+          <div class="col-12 col-lg-4 sticky-panel" data-panel="1">
+            <img
+              src="/beat4b-hands-candle.jpg"
+              alt="A person dipping wicks into melted beeswax to make candles on a wooden board"
+              class="img-editorial w-100 h-100"
+              style="object-fit: cover;"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="p-5 p-lg-6 text-center d-flex flex-column justify-content-center h-100">
+              <div class="rule mx-auto mb-4"></div>
+              <h3 class="h2 fw-light">Work</h3>
+              <p class="mt-3 lh-lg">Sustains the monastery and teaches the meaning of effort, from cleaning, kitchen, and garden work to icon painting and construction.</p>
+            </div>
+          </div>
+
+          <!-- Panel 3: Rest -->
+          <div class="col-12 col-lg-4 sticky-panel" data-panel="2">
+            <img
+              src="/beat4c-dawn-misty.jpg"
+              alt="Vibrant sunrise over a misty lake with distant buildings"
+              class="img-editorial w-100 h-100"
+              style="object-fit: cover;"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="p-5 p-lg-6 text-center d-flex flex-column justify-content-center h-100">
+              <div class="rule mx-auto mb-4"></div>
+              <h3 class="h2 fw-light">Rest</h3>
+              <p class="mt-3 lh-lg">Deliberately scarce. Monks rise at dawn, choosing prayer over comfort.</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
-  </main>
 
-  <section id="donate" class="bg-secondary pb-5" data-reveal>
-    <div class="container max-w-content py-5">
-      <div class="row align-items-center g-5">
-        <div class="col-lg-6">
-          <h2 class="mb-4" data-reveal-halo>Support the Brotherhood</h2>
-          <p class="mb-4">
-            Since the monks give up their possessions and dedicate their entire
-            lives to serving God, donations are essential to covering the daily
-            needs of the monastery. Kirikla Monastery also has major
-            construction projects ahead that will require significant funds. We
-            are grateful for every donation, whether large or small.
-          </p>
+    <!-- Beat 5: Candle (Signature moment) -->
+    <section class="relative py-5 px-3" id="candle" style="min-height: 100svh; background: #08111F;">
+      <img
+        src="/beat5-candle-lit.jpg"
+        alt="A single candle is lit in the dark"
+        class="img-editorial-landscape w-100 h-100"
+        style="position: absolute; inset: 0; object-fit: cover; opacity: 0.3;"
+        loading="lazy"
+        decoding="async"
+      />
 
-          <div class="mb-4 p-3 gold-glass rounded">
-            <h3 class="card-title h6 text-primary mb-2">
-              Estonian Bank Details
-            </h3>
-            <ul class="list-unstyled m-0 small">
-              <li>
-                <strong>Beneficiary:</strong> Eesti Apostlik-Õigeusu Kiriku Püha Mäe
-                Isade Püha Klooster Kiriklas
-              </li>
-            </ul>
+      <div class="container-wide position-relative h-100 d-flex flex-column justify-content-center">
+        <div class="text-center scroll-animate">
+          <div class="rule mx-auto mb-4" style="background: #D4AF37;"></div>
+          <h2 class="display-2 fw-light mb-4">Light a candle for the brotherhood.</h2>
+        </div>
+
+        <div class="candle-game mx-auto scroll-animate" style="animation-delay: 300ms;">
+          <p class="small text-primary mb-3" id="candle-prompt">Drag the candle onto the stand to light it</p>
+
+          <div class="candle-stage">
+            <div class="cs-stand" id="cs-stand">
+              <div class="cs-holder"></div>
+              <div class="cs-stem"></div>
+              <div class="cs-ring"></div>
+              <div class="cs-base"></div>
+            </div>
+            <div class="cs-target" id="cs-target"></div>
+            <div class="cs-candle" id="cs-candle">
+              <div class="cs-flame" id="cs-flame"></div>
+              <div class="cs-glow" id="cs-glow"></div>
+              <div class="cs-wick"></div>
+            </div>
           </div>
 
-          <div class="mb-4 p-3 gold-glass rounded">
-            <h3 class="card-title h6 text-primary mb-2">
-              For Donors in the United States
-            </h3>
-            <p class="m-0 small">
-              Donate through "Friends of Lintuvuori Co." (tax-exempt in the
-              USA), supporting monastic life and Athonite spirituality in
-              Finland and Estonia.
-            </p>
-          </div>
+          <p class="small text-primary cs-done d-none text-center" id="candle-lit-msg">Your light burns for the brotherhood</p>
 
-          <div class="candle-game mt-4 mb-3" aria-hidden="true">
-            <p class="small text-primary mb-2" id="candle-prompt">
-              Drag the candle onto the stand to light it
-            </p>
-            <div class="candle-stage">
-              <div class="cs-stand" id="cs-stand">
-                <div class="cs-holder"></div>
-                <div class="cs-stem"></div>
-                <div class="cs-ring"></div>
-                <div class="cs-base"></div>
-              </div>
-              <div class="cs-target" id="cs-target"></div>
-              <div class="cs-candle" id="cs-candle">
-                <div class="cs-flame" id="cs-flame"></div>
-                <div class="cs-glow" id="cs-glow"></div>
-                <div class="cs-wick"></div>
+          <!-- Touch/keyboard fallback button -->
+          <button type="button" class="btn btn-dark mt-4 d-lg-none" id="light-candle-btn" aria-label="Light the candle">
+            Light the Candle
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Beat 6: Ask (Release, one CTA) -->
+    <section class="relative py-6 px-3" id="ask" style="background: #08111F;">
+      <img
+        src="/beat5-candle-lit.jpg"
+        alt="A single candle is lit in the dark"
+        class="img-editorial-landscape w-100 h-100"
+        style="position: absolute; inset: 0; object-fit: cover; opacity: 0.15;"
+        loading="lazy"
+        decoding="async"
+      />
+
+      <div class="container-wide position-relative py-5 text-center">
+        <div class="scroll-animate max-w-prose mx-auto">
+          <div class="rule mx-auto mb-4" style="background: #D4AF37;"></div>
+          <h2 class="display-2 fw-light mb-4">Support the brotherhood.</h2>
+          <p class="lead mb-5">Every gift builds the monastery. The monks give up their possessions and dedicate their entire lives to serving God. Donations cover daily needs and the major construction projects ahead.</p>
+
+          <div class="row g-4 justify-content-center mb-5">
+            <div class="col-md-5">
+              <div class="gold-glass p-4 h-100">
+                <h3 class="card-title h6 text-primary mb-3">Estonian Bank Details</h3>
+                <address class="small fst-normal m-0">
+                  Eesti Apostlik-Õigeusu Kiriku Püha Mäe<br>
+                  Isade Püha Klooster Kiriklas<br>
+                  Estonia
+                </address>
               </div>
             </div>
-            <p
-              class="small text-primary cs-done d-none text-center"
-              id="candle-lit-msg"
-            >
-              Your light burns for the brotherhood
-            </p>
+            <div class="col-md-5">
+              <div class="gold-glass p-4 h-100">
+                <h3 class="card-title h6 text-primary mb-3">For Donors in the United States</h3>
+                <p class="m-0 small">
+                  Donate through "Friends of Lintuvuori Co." (tax-exempt in the USA), supporting monastic life and Athonite spirituality in Finland and Estonia.
+                </p>
+              </div>
+            </div>
           </div>
+
           <button
             type="button"
             id="donate-btn"
-            class="btn btn-primary pulse-btn px-5 py-2 w-100 w-sm-auto"
-            >Donate Now</button
-          >
-        </div>
-        <div class="col-lg-6">
-          <img
-            src="https://images.unsplash.com/photo-1601231656153-73aa7f115365?fm=jpg&q=80&w=600&auto=format&fit=crop"
-            alt="Lit candles before an icon"
-            class="img-fluid rounded w-100 object-fit-cover shadow-lg native-parallax"
-            width="600"
-            height="500"
-            data-speed="0.1"
-            loading="lazy"
-            decoding="async"
-          />
+            class="btn btn-dark pulse-btn px-5 py-2 w-100 w-sm-auto"
+          >Donate Now</button>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <dialog id="donate-dialog" class="gold-glass p-4 rounded text-center">
-    <p class="mb-3">
-      Thank you for your support. This is a demo, no real transaction was made.
-    </p>
-    <button type="button" class="btn btn-primary" data-close-dialog
-      >Close</button
-    >
+    <!-- Visiting info (quiet link destination) -->
+    <section id="visiting" class="py-5 px-3" style="background: #0F1B2E; border-top: 1px solid rgba(244,237,224,.12);">
+      <div class="container-wide text-center">
+        <h2 class="display-2 fw-light mb-4">Visiting</h2>
+        <p class="max-w-prose mx-auto lead">
+          Monasteries are places of spiritual retreat. You are welcome to come and see the chapel, enjoy the surroundings, or simply rest for a while. The monastery does not yet have regular opening hours, but we are always glad to welcome visitors by prior arrangement.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="donate-dialog" class="gold-glass p-4 rounded text-center" style="max-width: 90vw; width: 400px;">
+    <p class="mb-3">Thank you for your support. This is a demo, no real transaction was made.</p>
+    <button type="button" class="btn btn-dark" data-close-dialog>Close</button>
   </dialog>
 
-  <footer class="bg-dark py-5 border-top border-dark-subtle">
-    <div class="container max-w-content py-4">
+  <footer class="py-5 px-3 border-top" style="border-color: rgba(244,237,224,.12) !important; background: #08111F;">
+    <div class="container-wide py-4">
       <div class="row g-4">
         <div class="col-md-6">
-          <h2 class="mb-3">Kirikla Monastery</h2>
+          <h2 class="h4 mb-3">Kirikla Monastery</h2>
           <address class="small fst-normal opacity-75 mb-3">
-            Eesti Apostlik-Õigeusu Kiriku Püha Mäe Isade Püha Klooster Kiriklas<br
-            />Estonia
+            Eesti Apostlik-Õigeusu Kiriku Püha Mäe Isade Püha Klooster Kiriklas<br>Estonia
           </address>
-          <a
-            href="https://www.facebook.com/profile.php?id=61585727948362"
-            class="text-decoration-none small d-inline-flex align-items-center gap-2 text-muted"
-          >
+          <a href="https://www.facebook.com/profile.php?id=61585727948362" class="text-decoration-none small d-inline-flex align-items-center gap-2 text-secondary">
             <Link size={16} /> Follow Kirikla Monastery on Facebook
           </a>
         </div>
       </div>
     </div>
   </footer>
+
+  <style>
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-8px); }
+      60% { transform: translateY(-4px); }
+    }
+  </style>
 </Layout>

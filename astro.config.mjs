@@ -6,9 +6,18 @@ export default defineConfig({
   prefetch: true,
   fonts: [
     {
-      name: "Fraunces",
+      name: "Playfair Display",
       cssVariable: "--headings",
       provider: fontProviders.google(),
+      weights: [300, 400],
+      styles: ['normal', 'italic'],
+    },
+    {
+      name: "Inter",
+      provider: fontProviders.google(),
+      weights: [400],
+      styles: ['normal'],
+      cssVariable: "--body-font",
     }
   ],
   vite: {

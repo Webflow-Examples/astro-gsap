@@ -41,37 +41,43 @@ import { ArrowUp } from "@lucide/astro";
     <a
       href="#"
       id="back-to-top"
-      class="btn btn-primary back-to-top"
+      class="btn btn-dark back-to-top"
       aria-label="Back to top"
     >
       <ArrowUp size={20} />
     </a>
     <slot />
     <script>
-      const buttonUp = document.querySelector("#back-to-top");
+      const buttonUp = document.querySelector<HTMLButtonElement>("#back-to-top");
 
       window.onscroll = function () {
+        if (!buttonUp) return;
         if (window.scrollY > 600) {
-          buttonUp.style.visibility = "visible";
+          buttonUp.classList.add("visible");
         } else {
-          buttonUp.style.visibility = "hidden";
+          buttonUp.classList.remove("visible");
         }
       };
-      buttonUp.onclick = () => window.scrollTo(0, 0);
-
-      const donateBtn = document.querySelector("#donate-btn");
-      const donateDialog = document.querySelector("#donate-dialog");
-      donateBtn?.addEventListener("click", () => donateDialog.showModal());
-      donateDialog
-        ?.querySelector("[data-close-dialog]")
-        .addEventListener("click", () => donateDialog.close());
-
-      donateDialog?.addEventListener("click", (e) => {
-        if (e.target === donateDialog) donateDialog.close();
+      buttonUp?.addEventListener("click", (e: MouseEvent) => {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
+
+      const donateBtn = document.querySelector<HTMLButtonElement>("#donate-btn");
+      const donateDialog = document.querySelector<HTMLDialogElement>("#donate-dialog");
+      const closeBtn = donateDialog?.querySelector<HTMLButtonElement>("[data-close-dialog]");
+
+      donateBtn?.addEventListener("click", () => donateDialog?.showModal());
+      closeBtn?.addEventListener("click", () => donateDialog?.close());
+
+      donateDialog?.addEventListener("click", (e: MouseEvent) => {
+        if (e.target === donateDialog) donateDialog?.close();
+      });
+
       import "../lib/reveal.js";
       import "../lib/parallax.js";
-      import "../lib/tilt3d.js";
+      import "../lib/pin-scene.js";
+      import "../lib/sticky-panels.js";
       import "../lib/candle.js";
     </script>
   </body>

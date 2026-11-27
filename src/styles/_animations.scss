@@ -1,50 +1,128 @@
-[data-reveal] {
-  will-change: opacity, transform;
+// Reveal animations — wrapped in prefers-reduced-motion
+@media (prefers-reduced-motion: no-preference) {
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .scroll-animate {
+    animation: fade-in-up var(--dur-ui) var(--ease) both;
+  }
+
+  .scroll-animate-delay-1 { animation-delay: 100ms; }
+  .scroll-animate-delay-2 { animation-delay: 200ms; }
+  .scroll-animate-delay-3 { animation-delay: 300ms; }
+  .scroll-animate-delay-4 { animation-delay: 400ms; }
+
+  // Grayscale → color reveal via scroll timeline
+  @keyframes grayscale-to-color {
+    from { filter: grayscale(1) sepia(0.15) contrast(1.1) brightness(0.9) hue-rotate(-10deg) saturate(0.85); transform: scale(1.05); }
+    to   { filter: none; transform: scale(1); }
+  }
+
+  .img-editorial {
+    animation: grayscale-to-color var(--dur-media) var(--ease) both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
+  }
+
 }
 
+// Reduced motion: keep color changes, drop transforms
+@media (prefers-reduced-motion: reduce) {
+  .img-editorial {
+    filter: grayscale(1) sepia(0.15) contrast(1.1) brightness(0.9) hue-rotate(-10deg) saturate(0.85);
+  }
+  .scroll-animate {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
+// Buttons — gold slide, no hover lift
 .btn {
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   position: relative;
   z-index: 1;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  font-weight: 500;
+  transition: color var(--dur-ui) var(--ease), background-color var(--dur-ui) var(--ease), border-color var(--dur-ui) var(--ease);
+  overflow: hidden;
 }
 
 .btn::before {
   content: '';
   position: absolute;
-  inset: -2px;
-  border: 1px solid rgba($primary, 0.6);
-  border-radius: inherit;
-  opacity: 0;
-  transform: scale(1.05);
-  transition: all 0.4s ease-out;
-  pointer-events: none;
+  inset: 0;
+  background: $primary;
+  transform: translateX(-100%);
+  transition: transform var(--dur-ui) var(--ease);
   z-index: -1;
 }
 
-.btn:hover::before {
-  opacity: 1;
-  transform: scale(1);
+.btn:hover::before,
+.btn:focus::before {
+  transform: translateX(0);
 }
 
-/* Interactions: Cards */
+.btn:focus-visible {
+  outline: 2px solid $primary;
+  outline-offset: 2px;
+}
+
+// .btn-dark — navy fill, cream text, gold slide
+.btn-dark {
+  --bs-btn-color: #F4EDE0;
+  --bs-btn-bg: #08111F;
+  --bs-btn-border-color: #08111F;
+  --bs-btn-hover-color: #08111F;
+  --bs-btn-hover-bg: #F4EDE0;
+  --bs-btn-hover-border-color: #F4EDE0;
+  --bs-btn-active-color: #08111F;
+  --bs-btn-active-bg: #F4EDE0;
+  --bs-btn-active-border-color: #F4EDE0;
+}
+
+// .btn-outline-light — transparent, cream border, hover fills
+.btn-outline-light {
+  --bs-btn-color: #F4EDE0;
+  --bs-btn-border-color: #F4EDE0;
+  --bs-btn-hover-color: #08111F;
+  --bs-btn-hover-bg: #F4EDE0;
+  --bs-btn-hover-border-color: #F4EDE0;
+}
+
+// Keep .btn-primary for gold backgrounds (needs dark text)
+.btn-primary {
+  color: $dark !important;
+}
+
+// Card interactions — subtle, no 3D tilt
 .stained-glass,
 .gold-glass {
-  transition: transform 0.4s ease-out, box-shadow 0.4s ease-out;
-  will-change: transform, box-shadow;
-  transform-style: preserve-3d;
+  transition: box-shadow var(--dur-ui) var(--ease), border-color var(--dur-ui) var(--ease);
+  will-change: box-shadow, border-color;
 }
 
 .stained-glass:hover,
 .gold-glass:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 30px rgba($primary, 0.15);
+  box-shadow: var(--shadow-card-hover);
+  border-color: $primary;
 }
 
-/* Interactions: Card Title Underline */
+// Card title underline
 .card-title {
   position: relative;
   display: inline-flex;
-  /* or inline-block to shrink wrap */
 }
 
 .card-title::after {
@@ -57,7 +135,7 @@
   background-color: $primary;
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.4s ease-out;
+  transition: transform var(--dur-ui) var(--ease);
 }
 
 .stained-glass:hover .card-title::after,
@@ -65,17 +143,10 @@
   transform: scaleX(1);
 }
 
-/* Interactions: Donate Pulse */
+// Donate pulse — kept for CTA
 @keyframes candle-pulse {
-
-  0%,
-  100% {
-    box-shadow: 0 0 15px rgba($primary, 0.2);
-  }
-
-  50% {
-    box-shadow: 0 0 30px rgba($primary, 0.5);
-  }
+  0%, 100% { box-shadow: 0 0 15px rgba($primary, 0.2); }
+  50%      { box-shadow: 0 0 30px rgba($primary, 0.5); }
 }
 
 .pulse-btn {

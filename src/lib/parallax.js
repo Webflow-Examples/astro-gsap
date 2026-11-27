@@ -1,4 +1,10 @@
 function initNativeParallax() {
+  // Respect reduced motion
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // Disable on touch devices (no hover, parallax feels broken)
+  if ('ontouchstart' in window || navigator.maxTouchPoints > 0) return;
+
   const elements = Array.from(document.querySelectorAll('.native-parallax')).map(el => ({
     el,
     initialCenter: 0,
@@ -13,9 +19,6 @@ function initNativeParallax() {
   function calculateCenters() {
     elements.forEach(item => {
       const rect = item.el.getBoundingClientRect();
-
-      // Document-space center of the element.
-      // Assumes the element is not already translated when initialized.
       item.initialCenter = window.scrollY + rect.top + rect.height / 2;
     });
   }
@@ -44,21 +47,17 @@ function initNativeParallax() {
   window.addEventListener('scroll', requestUpdate, { passive: true });
 
   window.addEventListener('resize', () => {
-    // Ignore mobile address-bar height changes.
     if (window.innerWidth === lastWidth) return;
-
     lastWidth = window.innerWidth;
     calculateCenters();
     update();
   });
 
-  // Recalculate if element sizes change (images, fonts, etc.)
   if ('ResizeObserver' in window) {
     const observer = new ResizeObserver(() => {
       calculateCenters();
       requestUpdate();
     });
-
     elements.forEach(({ el }) => observer.observe(el));
   }
 }

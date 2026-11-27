@@ -9,13 +9,17 @@ body {
 
 html {
   interpolate-size: allow-keywords;
-
 }
 
 body {
   -webkit-font-smoothing: antialiased;
-  font-family: Verdana, system-ui;
+  font-family: Inter, system-ui;
   cursor: url('/circle-outline.svg'), auto;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--headings); // Playfair Display via Astro Font
+  font-weight: 400;
 }
 
 a,
@@ -53,5 +57,5 @@ dialog {
 }
 
 #donate {
-  scroll-margin-top: -3rem; // pulls heading up toward viewport top because there's a lot of padding on this section
+  scroll-margin-top: -3rem;
 }
