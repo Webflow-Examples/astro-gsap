@@ -35,9 +35,9 @@ import { ArrowUp } from "@lucide/astro";
     <Font cssVariable="--headings" />
   </head>
   <body>
-    <a href="#main-content" class="visually-hidden-focusable"
-      >Skip to main content</a
-    >
+    <a href="#main-content" class="visually-hidden-focusable">
+      Skip to main content
+    </a>
     <a
       href="#"
       id="back-to-top"
@@ -50,7 +50,7 @@ import { ArrowUp } from "@lucide/astro";
     <script>
       const buttonUp = document.querySelector("#back-to-top");
 
-      window.onscroll = function (e) {
+      window.onscroll = function () {
         if (window.scrollY > 600) {
           buttonUp.style.visibility = "visible";
         } else {
@@ -65,8 +65,8 @@ import { ArrowUp } from "@lucide/astro";
       donateDialog
         ?.querySelector("[data-close-dialog]")
         .addEventListener("click", () => donateDialog.close());
-      
-        donateDialog?.addEventListener("click", (e) => {
+
+      donateDialog?.addEventListener("click", (e) => {
         if (e.target === donateDialog) donateDialog.close();
       });
       import "../lib/reveal.js";
