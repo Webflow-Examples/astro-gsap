@@ -1,0 +1,45 @@
+.btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  text-transform: uppercase;
+  font-size: .75rem;
+  letter-spacing: .2em;
+  transition: color var(--dur-ui) var(--ease), background-color var(--dur-ui) var(--ease), border-color var(--dur-ui) var(--ease);
+}
+
+.btn-primary {
+  color: $black;
+}
+
+// Primary CTA: navy fill, gold slides in on hover (no lift)
+.btn-dark {
+  --bs-btn-color: #{$body-color};
+  --bs-btn-border-color: #{$body-color};
+  --bs-btn-hover-color: #{$black};
+  --bs-btn-hover-bg: #{$dark};
+  --bs-btn-hover-border-color: #{$primary};
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: $primary;
+    transform: translateX(-100%);
+  }
+
+  &:hover::before {
+    transform: translateX(0);
+  }
+}
+
+.btn-outline-light {
+  --bs-btn-hover-color: #{$dark};
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-dark::before {
+    transition: transform var(--dur-ui) var(--ease);
+  }
+}

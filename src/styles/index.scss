@@ -2,237 +2,117 @@
 @import "bootstrap/scss/bootstrap";
 @import "animations";
 @import "base";
+@import "buttons";
 @import "hero";
 
 :root {
-  // Duration ladder
+  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
   --dur-ui: 500ms;
   --dur-color: 700ms;
   --dur-media: 1800ms;
 
-  // Easing
-  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-
-  // Hero type scale
+  --shadow-feature: 0 4px 24px rgba(0, 0, 0, .3), inset 0 0 0 1px rgba(244, 237, 224, .06);
+  --scrim: linear-gradient(rgba(8, 17, 31, .7), rgba(8, 17, 31, .3));
+  --grade: sepia(.15) contrast(1.1) brightness(.9) hue-rotate(-10deg) saturate(.85);
+  --line: rgba(244, 237, 224, .12);
+  --grain-opacity: .025;
   --fs-display: clamp(3rem, 9vw, 8rem);
-
-  // Scrim over media with text
-  --scrim: linear-gradient(rgba(8,17,31,.7), rgba(8,17,31,.3));
-
-  // Shadows
-  --shadow-hero: 0 8px 32px rgba(0,0,0,.4);
-  --shadow-feature: 0 4px 24px rgba(0,0,0,.3), inset 0 0 0 1px rgba(244,237,224,.06);
-  --shadow-card: 0 2px 8px rgba(0,0,0,.2);
-  --shadow-card-hover: 0 8px 24px rgba(0,0,0,.35);
-  --shadow-btn: 0 4px 16px rgba(212,175,55,.25);
-  --shadow-btn-hover: 0 8px 24px rgba(212,175,55,.4);
-
-  // Paper grain
-  --grain-opacity: 0.025;
 }
 
-// Paper grain overlay
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-  opacity: var(--grain-opacity);
-  pointer-events: none;
-  z-index: 9999;
-}
-
-// Gridlines — desktop only
-@media (min-width: 992px) {
-  .gridlines {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 9998;
-    overflow: hidden;
-  }
-  .gridlines::before,
-  .gridlines::after,
-  .gridlines span::before,
-  .gridlines span::after {
-    content: '';
-    position: absolute;
-    background: rgba(244,237,224,.12);
-  }
-  .gridlines::before { top: 0; left: 50%; width: 1px; height: 100%; transform: translateX(-50%); }
-  .gridlines::after  { top: 50%; left: 0; width: 100%; height: 1px; transform: translateY(-50%); }
-  .gridlines span::before { top: 0; left: 25%; width: 1px; height: 100%; }
-  .gridlines span::after  { top: 0; left: 75%; width: 1px; height: 100%; }
-}
-
-// Editorial image frame
-.img-editorial {
-  aspect-ratio: 3/4;
-  object-fit: cover;
-  box-shadow: var(--shadow-feature);
-  filter: grayscale(1) sepia(0.15) contrast(1.1) brightness(0.9) hue-rotate(-10deg) saturate(0.85);
-  width: 100%;
-  height: auto;
-}
-
-.img-editorial-landscape {
-  aspect-ratio: 21/9;
-  object-fit: cover;
-  box-shadow: var(--shadow-feature);
-  filter: grayscale(1) sepia(0.15) contrast(1.1) brightness(0.9) hue-rotate(-10deg) saturate(0.85);
-  width: 100%;
-  height: auto;
-}
-
-// Decorative rule line
-.rule {
-  width: 2.5rem;
-  height: 1px;
-  background: $primary;
-  margin-bottom: 0.75rem;
-}
-
-// Label utility
-.label {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.25em;
-  color: $secondary;
-}
-
-.label-vertical {
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
-}
-
-// Gold italic emphasis word
-.em-gold {
-  font-style: italic;
-  color: $primary;
-}
-
-// Micro text
-.micro {
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-// Drop cap
-.drop-cap::first-letter {
-  float: left;
-  font-family: var(--headings);
-  font-size: 4.5rem;
-  line-height: 0.8;
-  padding-right: 0.1em;
-  color: $primary;
-}
-
-// Container wide
+// Other selectors
 .container-wide {
+  width: 100%;
   max-width: 1600px;
   margin-inline: auto;
-}
-
-// Section rhythm helpers
-.section-dark {
-  background-color: $body-bg;
-}
-
-.section-darker {
-  background-color: $dark;
-}
-
-.section-divider {
-  border-top: 1px solid $border-color;
-}
-
-// Sticky panel layout
-.sticky-panel {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-// Pinned scene layout
-.pinned-scene {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  overflow: hidden;
-}
-
-.pinned-scene-content {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-inline: 5vw;
 }
 
 .max-w-prose {
   max-width: 65ch;
 }
 
-.max-w-content {
-  max-width: 900px;
-  margin-inline: auto;
+.grade {
+  filter: grayscale(1) var(--grade);
 }
 
-.divider {
-  width: 120px;
+.label {
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .25em;
+}
+
+.rule {
+  display: inline-block;
+  width: 2.5rem;
   height: 1px;
-  background-color: $primary;
-  margin-inline: auto;
-  opacity: 0.3;
+  margin-right: 1rem;
+  vertical-align: middle;
+  background: $primary;
 }
 
-// Stat blocks — updated for new design
-.stat-block {
-  text-align: center;
+.em-gold {
+  font-style: italic;
+  color: $primary;
+}
 
-  .scramble-text {
+.drop-cap::first-letter {
+  float: left;
+  font-family: var(--headings);
+  font-size: 4.5rem;
+  line-height: .8;
+  padding-right: .5rem;
+}
+
+// Paper grain
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+// Gridlines — desktop only
+.gridlines {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .gridlines {
     display: block;
-    font-family: var(--headings);
-    font-weight: 300;
-    font-size: clamp(3rem, 8vw, 5rem);
-    color: $primary;
-    line-height: 1;
-    margin-bottom: 0.5rem;
-  }
-
-  small {
-    display: block;
-    font-size: 0.875rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: $secondary;
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--line), var(--line)) 10% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--line), var(--line)) 36.66% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--line), var(--line)) 63.33% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--line), var(--line)) 90% 0 / 1px 100% no-repeat;
   }
 }
 
-// Card surfaces — updated
-.stained-glass {
-  background-color: transparent;
-  border-top: 1px solid $border-color;
-  padding: 2.5rem;
+// Beat 3 — the turn
+.turn-line {
+  width: 100%;
+  max-width: 32rem;
+  height: 1px;
+  margin-block: 1.5rem;
+  background: $primary;
 }
 
-.gold-glass {
-  background-color: transparent;
-  border-top: 4px solid $primary;
-  padding: 2.5rem;
+// Beat 4 — brotherhood
+.img-editorial {
+  width: 100%;
+  height: auto;
+  max-height: 70svh;
+  object-fit: cover;
+  box-shadow: var(--shadow-feature);
+  filter: var(--grade);
 }
 
-.card-title {
-  font-size: 1.25rem;
-  letter-spacing: 0.02em;
-  margin-bottom: 1rem;
-}
-
-// Candle game — keep existing but ensure it works with new tokens
+// Beat 5 — signature candle
 .candle-game {
   user-select: none;
 }
@@ -364,13 +244,6 @@ body::after {
   pointer-events: none;
 }
 
-.cs-done {
-  font-size: 0.85rem;
-  color: $primary;
-  text-align: center;
-  margin-top: 1rem;
-}
-
 // Back to top
 .back-to-top {
   position: fixed;
@@ -379,9 +252,5 @@ body::after {
   visibility: hidden;
   width: 44px;
   height: 44px;
-  z-index: 1000;
-}
-
-.back-to-top.visible {
-  visibility: visible;
+  padding: 0;
 }

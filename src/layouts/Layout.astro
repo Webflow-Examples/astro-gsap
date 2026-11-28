@@ -9,23 +9,9 @@ import { ArrowUp } from "@lucide/astro";
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <link
-      rel="apple-touch-icon"
-      sizes="180x180"
-      href="/favicon/apple-touch-icon.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="/favicon/favicon-32x32.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="16x16"
-      href="/favicon/favicon-16x16.png"
-    />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png" />
     <link rel="manifest" href="/favicon/site.webmanifest" />
     <title>Kirikla Monastery</title>
     <meta
@@ -33,51 +19,32 @@ import { ArrowUp } from "@lucide/astro";
       content="The only Orthodox men's monastery in Estonia. A living place of prayer, work, and monastic community, rooted in the tradition of Mount Athos."
     />
     <Font cssVariable="--headings" />
+    <Font cssVariable="--body" />
   </head>
   <body>
-    <a href="#main-content" class="visually-hidden-focusable">
-      Skip to main content
-    </a>
-    <a
-      href="#"
-      id="back-to-top"
-      class="btn btn-dark back-to-top"
-      aria-label="Back to top"
-    >
+    <a href="#main-content" class="visually-hidden-focusable">Skip to main content</a>
+    <div class="gridlines" aria-hidden="true"></div>
+    <a href="#" id="back-to-top" class="btn btn-primary back-to-top" aria-label="Back to top">
       <ArrowUp size={20} />
     </a>
     <slot />
     <script>
-      const buttonUp = document.querySelector<HTMLButtonElement>("#back-to-top");
-
-      window.onscroll = function () {
-        if (!buttonUp) return;
-        if (window.scrollY > 600) {
-          buttonUp.classList.add("visible");
-        } else {
-          buttonUp.classList.remove("visible");
-        }
+      const buttonUp = document.querySelector("#back-to-top");
+      window.onscroll = () => {
+        buttonUp.style.visibility = window.scrollY > 600 ? "visible" : "hidden";
       };
-      buttonUp?.addEventListener("click", (e: MouseEvent) => {
-        e.preventDefault();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+      buttonUp.onclick = () => window.scrollTo(0, 0);
+
+      const donateBtn = document.querySelector("#donate-btn");
+      const donateDialog = document.querySelector("#donate-dialog");
+      donateBtn?.addEventListener("click", () => donateDialog.showModal());
+      donateDialog
+        ?.querySelector("[data-close-dialog]")
+        .addEventListener("click", () => donateDialog.close());
+      donateDialog?.addEventListener("click", (e) => {
+        if (e.target === donateDialog) donateDialog.close();
       });
-
-      const donateBtn = document.querySelector<HTMLButtonElement>("#donate-btn");
-      const donateDialog = document.querySelector<HTMLDialogElement>("#donate-dialog");
-      const closeBtn = donateDialog?.querySelector<HTMLButtonElement>("[data-close-dialog]");
-
-      donateBtn?.addEventListener("click", () => donateDialog?.showModal());
-      closeBtn?.addEventListener("click", () => donateDialog?.close());
-
-      donateDialog?.addEventListener("click", (e: MouseEvent) => {
-        if (e.target === donateDialog) donateDialog?.close();
-      });
-
-      import "../lib/reveal.js";
-      import "../lib/parallax.js";
-      import "../lib/pin-scene.js";
-      import "../lib/sticky-panels.js";
+      import "../lib/cinematic.js";
       import "../lib/candle.js";
     </script>
   </body>

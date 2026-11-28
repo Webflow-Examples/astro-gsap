@@ -1,94 +1,31 @@
-// Hero / first scene — full-bleed, 100svh, scrim, type scale
-
-.hero {
+// Scenes: every full-height beat. 100svh, scrim over media, copy bottom-left.
+.scene {
   position: relative;
+  isolation: isolate;
   min-height: 100svh;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  z-index: 1;
-  isolation: isolate;
+  align-items: flex-end;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--scrim), linear-gradient(to top, rgba(8, 17, 31, .6), transparent 60%);
+  }
 }
 
-.hero-bg {
-  position: absolute;
-  inset: -20%;
-  width: 140%;
-  height: 140%;
-  object-fit: cover;
-  object-position: center;
-  z-index: -2;
-  will-change: transform;
+.scene-center {
+  align-items: center;
 }
 
-.hero-bg::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--scrim);
-  pointer-events: none;
-  z-index: 1;
-}
-
-.hero-overlay {
+.scene-bg {
   position: absolute;
   inset: 0;
-  background: var(--scrim);
-  z-index: -1;
-  pointer-events: none;
-}
-
-.hero-arch {
-  position: absolute;
-  bottom: -15%;
-  left: 0;
   width: 100%;
-  height: 60%;
-  background: linear-gradient(to top, var(--body-bg) 15%, transparent 100%);
-  z-index: -1;
-  pointer-events: none;
-}
-
-.hero .container {
-  position: relative;
-  z-index: 2;
-}
-
-.hero h1 {
-  font-size: var(--fs-display);
-  line-height: 0.9;
-  letter-spacing: -0.02em;
-  font-weight: 300;
-  margin-bottom: 1.5rem;
-}
-
-.hero h2 {
-  font-size: clamp(1.5rem, 3vw, 2.5rem);
-  font-weight: 300;
-  letter-spacing: 0.02em;
-  opacity: 0.9;
-  margin-bottom: 2rem;
-}
-
-.hero .lead {
-  font-size: 1.125rem;
-  line-height: 1.7;
-  max-width: 55ch;
-  opacity: 0.85;
-}
-
-// Ken Burns drift on hero background
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes hero-drift {
-    0%, 100% { transform: scale(1) translate(0, 0); }
-    50%      { transform: scale(1.03) translate(-0.5%, 0.3%); }
-  }
-
-  .hero-bg {
-    animation: hero-drift 30s infinite ease-in-out;
-  }
-}
-
-.native-parallax {
-  will-change: transform;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
 }

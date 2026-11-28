@@ -1,11 +1,54 @@
-@view-transition { navigation:auto; }
-html,body { overflow-x:clip; }
-html { interpolate-size:allow-keywords; }
-body { -webkit-font-smoothing:antialiased;font-family:Inter,system-ui; }
-h1,h2,h3,h4,h5,h6 { font-family:var(--headings);font-weight:400; }
-:focus-visible { outline:2px solid $primary;outline-offset:2px; }
-.visually-hidden-focusable { width:fit-content;position:absolute;top:10vh;left:1rem;padding:10px;color:white;z-index:111; }
-.visually-hidden-focusable:not(:focus) { clip:rect(0,0,0,0);clip-path:inset(50%);height:1px;overflow:hidden;white-space:nowrap;width:1px; }
-dialog { border:none;max-width:90vw;width:400px;color:$body-color;background:$secondary; }
-dialog::backdrop { background:rgba($dark,.7); }
-#donate { scroll-margin-top:-3rem; }
+@view-transition {
+  navigation: auto;
+}
+
+html {
+  interpolate-size: allow-keywords;
+}
+
+body {
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 1px solid $primary;
+  outline-offset: 2px;
+}
+
+h1 {
+  font-size: var(--fs-display);
+  line-height: .9;
+  letter-spacing: -.02em;
+}
+
+h2 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1.05;
+}
+
+h3 {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.visually-hidden-focusable {
+  width: fit-content;
+  position: absolute;
+  top: 10vh;
+  left: 1rem;
+  padding: 10px;
+  color: white;
+  z-index: 111;
+}
+
+dialog {
+  max-width: 90vw;
+  width: 400px;
+  color: $body-color;
+  background: $dark;
+  border: 1px solid $primary;
+
+  &::backdrop {
+    background: rgba($dark, 0.7);
+  }
+}
