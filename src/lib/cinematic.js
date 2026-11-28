@@ -28,6 +28,25 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
   });
 });
 
+// Beat 2 — headline words rise as the beat enters.
+gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+  const h2 = document.querySelector('#absence h2');
+  gsap.set(h2, { autoAlpha: 0 });
+
+  document.fonts.ready.then(() => {
+    gsap.set(h2, { autoAlpha: 1 });
+    SplitText.create(h2, {
+      type: 'words',
+      autoSplit: true,
+      onSplit: (self) =>
+        gsap.from(self.words, {
+          y: 40, autoAlpha: 0, duration: 1, stagger: 0.12, ease: 'site',
+          scrollTrigger: { trigger: h2, start: 'top 85%' },
+        }),
+    });
+  });
+});
+
 // Tier 2 beats only (3 pinned turn, 4 sticky brotherhood).
 // Under 768px or reduced motion: nothing runs, content stays stacked and complete.
 gsap.matchMedia().add('(prefers-reduced-motion: no-preference) and (min-width: 768px)', () => {

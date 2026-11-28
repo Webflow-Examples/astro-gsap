@@ -9,13 +9,8 @@
 }
 
 @keyframes pan {
-  from { transform: scale(1.08) translateX(-2%); }
-  to   { transform: scale(1.08) translateX(2%); }
-}
-
-@keyframes line-reveal {
-  from { clip-path: inset(0 100% 0 0); }
-  to   { clip-path: inset(0 0 0 0); }
+  from { transform: scale(1.05) translateX(-2%); }
+  to   { transform: scale(1.15) translateX(2%); }
 }
 
 // Visible by default; motion is an enhancement only.
@@ -34,12 +29,6 @@
     .pan {
       animation: pan linear both;
       animation-timeline: view();
-    }
-
-    .line-reveal {
-      animation: line-reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 25%;
     }
   }
 }
