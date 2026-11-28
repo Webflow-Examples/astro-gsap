@@ -102,6 +102,15 @@ body::after {
   background: $primary;
 }
 
+.turn-wash {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background: radial-gradient(circle at 70% 30%, rgba($primary, .35), transparent 60%);
+}
+
 // Beat 4 — brotherhood
 .img-editorial {
   width: 100%;

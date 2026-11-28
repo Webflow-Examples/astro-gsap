@@ -1,10 +1,9 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import ScrambleTextPlugin from 'gsap/ScrambleTextPlugin';
 import { CustomEase } from 'gsap/CustomEase';
 import { SplitText } from 'gsap/SplitText';
 
-gsap.registerPlugin(ScrollTrigger, ScrambleTextPlugin, CustomEase, SplitText);
+gsap.registerPlugin(ScrollTrigger, CustomEase, SplitText);
 CustomEase.create('site', '0.25, 0.46, 0.45, 0.94'); // = --ease
 
 const GRADE = 'sepia(0.15) contrast(1.1) brightness(0.9) hue-rotate(-10deg) saturate(0.85)';
@@ -52,22 +51,29 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
 gsap.matchMedia().add('(prefers-reduced-motion: no-preference) and (min-width: 768px)', () => {
   const turn = document.getElementById('turn');
   if (turn) {
-    const year = turn.querySelector('[data-scramble]');
+    const list = turn.querySelector('.turn-years');
+    const items = gsap.utils.toArray('li', list);
     const line = turn.querySelector('.turn-line');
-    const text = turn.querySelector('.turn-text');
+    const n = items.length;
 
-    gsap.set(year, { autoAlpha: 0 });
+    // Overlay the years in one grid cell; one visible at a time.
+    gsap.set(list, { display: 'grid' });
+    gsap.set(items, { gridArea: '1 / 1', autoAlpha: (i) => (i ? 0 : 1) });
     gsap.set(line, { scaleX: 0, transformOrigin: 'left center' });
-    gsap.set(text, { autoAlpha: 0, y: 30 });
 
-    gsap.timeline({
+    const tl = gsap.timeline({
       defaults: { ease: 'site' },
-      scrollTrigger: { trigger: turn, start: 'top top', end: '+=150%', pin: true, scrub: true },
-    })
-      .to(year, { autoAlpha: 1, duration: 0.1 })
-      .to(year, { scrambleText: { text: year.dataset.scramble, chars: '0123456789', speed: 0.5 }, duration: 1 })
-      .to(line, { scaleX: 1, duration: 1 })
-      .to(text, { autoAlpha: 1, y: 0, duration: 0.7 });
+      scrollTrigger: { trigger: turn, start: 'top top', end: `+=${n * 100}%`, pin: true, scrub: true },
+    });
+
+    tl.to(line, { scaleX: 1, duration: n, ease: 'none' }, 0)
+      .fromTo(turn.querySelector('.scene-bg'), { scale: 1 }, { scale: 1.1, duration: n, ease: 'none' }, 0)
+      .to(turn.querySelector('.turn-wash'), { opacity: 1, duration: 0.8 }, n - 1);
+
+    items.forEach((item, i) => {
+      if (i) tl.fromTo(item, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.4 }, i);
+      if (i < n - 1) tl.to(item, { autoAlpha: 0, y: -30, duration: 0.4 }, i + 0.6);
+    });
   }
 
   const stage = document.getElementById('brother-stage');

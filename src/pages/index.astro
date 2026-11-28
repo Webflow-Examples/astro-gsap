@@ -2,6 +2,13 @@
 import Layout from "../layouts/Layout.astro";
 import { ArrowDown, Link } from "@lucide/astro";
 
+const years = [
+  { year: "1991", text: "Estonia regains independence. The monastery remains on the Russian side of the border." },
+  { year: "2024", text: "The new Bishop of Haapsalu, a monk of Mount Athos, expresses his wish to establish a men's monastery." },
+  { year: "2025", text: "Kirikla Monastery is founded." },
+  { year: "2026", text: "A home is given to the brotherhood, forty kilometres from Tallinn." },
+];
+
 const panels = [
   { title: "Prayer", src: "/beat4a-icons-candles.jpg", alt: "Candles lit before icons", w: 1000, h: 1500,
     text: "Both communal and private, practiced in one's own cell and in the earliest hours of morning, when night is considered the best time to seek God." },
@@ -22,6 +29,9 @@ const panels = [
     <div class="container-wide px-3 px-lg-5 pb-5">
       <h1>Kirikla Klooster</h1>
       <p class="lead max-w-prose mt-4">The only Orthodox men's monastery in Estonia.</p>
+      <a href="#absence" class="label d-inline-flex align-items-center gap-2 text-reset text-decoration-none mt-4">
+        <span class="rule"></span>Scroll <ArrowDown size={16} />
+      </a>
     </div>
   </header>
 
@@ -39,10 +49,18 @@ const panels = [
     <!-- Beat 3 — Turn (pinned, Tier 2) -->
     <section id="turn" class="scene">
       <img src="/beat3-monastery-chapel.jpg" alt="" class="scene-bg grade" width="1800" height="1200" loading="lazy" decoding="async" />
-      <div class="container-wide px-3 px-lg-5 pb-5">
-        <h2 class="display-1 text-primary mb-0" data-scramble="2025">2025</h2>
+      <div class="turn-wash" aria-hidden="true"></div>
+      <div class="container-wide px-3 px-lg-5 pb-5 position-relative">
+        <h2 class="visually-hidden">From independence to the founding</h2>
         <div class="turn-line"></div>
-        <p class="turn-text lead max-w-prose">A bishop from Mount Athos. Forty kilometres from Tallinn.</p>
+        <ol class="turn-years list-unstyled m-0">
+          {years.map((y) => (
+            <li class="py-3">
+              <time class="display-1 text-primary d-block" datetime={y.year}>{y.year}</time>
+              <p class="lead max-w-prose m-0">{y.text}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
 
