@@ -1,154 +1,25 @@
-// Reveal animations — wrapped in prefers-reduced-motion
+// Scroll reveal progressive enhancement: content visible without motion or JS.
 @media (prefers-reduced-motion: no-preference) {
-
-  @keyframes fade-in-up {
-    from {
-      opacity: 0;
-      transform: translateY(40px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .scroll-animate {
-    animation: fade-in-up var(--dur-ui) var(--ease) both;
-  }
-
+  @keyframes fade-in-up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .scroll-animate { animation: fade-in-up var(--dur-ui) var(--ease) both; }
   .scroll-animate-delay-1 { animation-delay: 100ms; }
   .scroll-animate-delay-2 { animation-delay: 200ms; }
   .scroll-animate-delay-3 { animation-delay: 300ms; }
   .scroll-animate-delay-4 { animation-delay: 400ms; }
-
-  // Grayscale → color reveal via scroll timeline
-  @keyframes grayscale-to-color {
-    from { filter: grayscale(1) sepia(0.15) contrast(1.1) brightness(0.9) hue-rotate(-10deg) saturate(0.85); transform: scale(1.05); }
-    to   { filter: none; transform: scale(1); }
-  }
-
-  .img-editorial {
-    animation: grayscale-to-color var(--dur-media) var(--ease) both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 40%;
-  }
-
 }
-
-// Reduced motion: keep color changes, drop transforms
 @media (prefers-reduced-motion: reduce) {
-  .img-editorial {
-    filter: grayscale(1) sepia(0.15) contrast(1.1) brightness(0.9) hue-rotate(-10deg) saturate(0.85);
-  }
-  .scroll-animate {
-    opacity: 1;
-    transform: none;
-    animation: none;
-  }
+  .img-editorial { filter: grayscale(1) sepia(0.15) contrast(1.1) brightness(0.9) hue-rotate(-10deg) saturate(0.85); }
+  .scroll-animate { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .pulse-btn { animation: none !important; }
 }
-
-// Buttons — gold slide, no hover lift
-.btn {
-  position: relative;
-  z-index: 1;
-  text-transform: uppercase;
-  font-size: 0.75rem;
-  letter-spacing: 0.2em;
-  font-weight: 500;
-  transition: color var(--dur-ui) var(--ease), background-color var(--dur-ui) var(--ease), border-color var(--dur-ui) var(--ease);
-  overflow: hidden;
-}
-
-.btn::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: $primary;
-  transform: translateX(-100%);
-  transition: transform var(--dur-ui) var(--ease);
-  z-index: -1;
-}
-
-.btn:hover::before,
-.btn:focus::before {
-  transform: translateX(0);
-}
-
-.btn:focus-visible {
-  outline: 2px solid $primary;
-  outline-offset: 2px;
-}
-
-// .btn-dark — navy fill, cream text, gold slide
-.btn-dark {
-  --bs-btn-color: #F4EDE0;
-  --bs-btn-bg: #08111F;
-  --bs-btn-border-color: #08111F;
-  --bs-btn-hover-color: #08111F;
-  --bs-btn-hover-bg: #F4EDE0;
-  --bs-btn-hover-border-color: #F4EDE0;
-  --bs-btn-active-color: #08111F;
-  --bs-btn-active-bg: #F4EDE0;
-  --bs-btn-active-border-color: #F4EDE0;
-}
-
-// .btn-outline-light — transparent, cream border, hover fills
-.btn-outline-light {
-  --bs-btn-color: #F4EDE0;
-  --bs-btn-border-color: #F4EDE0;
-  --bs-btn-hover-color: #08111F;
-  --bs-btn-hover-bg: #F4EDE0;
-  --bs-btn-hover-border-color: #F4EDE0;
-}
-
-// Keep .btn-primary for gold backgrounds (needs dark text)
-.btn-primary {
-  color: $dark !important;
-}
-
-// Card interactions — subtle, no 3D tilt
-.stained-glass,
-.gold-glass {
-  transition: box-shadow var(--dur-ui) var(--ease), border-color var(--dur-ui) var(--ease);
-  will-change: box-shadow, border-color;
-}
-
-.stained-glass:hover,
-.gold-glass:hover {
-  box-shadow: var(--shadow-card-hover);
-  border-color: $primary;
-}
-
-// Card title underline
-.card-title {
-  position: relative;
-  display: inline-flex;
-}
-
-.card-title::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background-color: $primary;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--dur-ui) var(--ease);
-}
-
-.stained-glass:hover .card-title::after,
-.gold-glass:hover .card-title::after {
-  transform: scaleX(1);
-}
-
-// Donate pulse — kept for CTA
-@keyframes candle-pulse {
-  0%, 100% { box-shadow: 0 0 15px rgba($primary, 0.2); }
-  50%      { box-shadow: 0 0 30px rgba($primary, 0.5); }
-}
-
-.pulse-btn {
-  animation: candle-pulse 4s infinite ease-in-out;
-}
+.btn { position: relative; z-index: 1; text-transform: uppercase; font-size: .75rem; letter-spacing: .2em; font-weight: 500; transition: color var(--dur-ui) var(--ease),background-color var(--dur-ui) var(--ease),border-color var(--dur-ui) var(--ease); overflow: hidden; }
+.btn::before { content:'';position:absolute;inset:0;background:$primary;transform:translateX(-100%);transition:transform var(--dur-ui) var(--ease);z-index:-1; }
+.btn:hover::before,.btn:focus-visible::before { transform:translateX(0); }
+.btn:focus-visible { outline:2px solid $primary;outline-offset:2px; }
+.btn-dark { --bs-btn-color:#F4EDE0;--bs-btn-bg:#08111F;--bs-btn-border-color:#08111F;--bs-btn-hover-color:#08111F;--bs-btn-hover-bg:#F4EDE0;--bs-btn-hover-border-color:#F4EDE0; }
+.btn-outline-light { --bs-btn-color:#F4EDE0;--bs-btn-border-color:#F4EDE0;--bs-btn-hover-color:#08111F;--bs-btn-hover-bg:#F4EDE0;--bs-btn-hover-border-color:#F4EDE0; }
+.btn-primary { color:$dark !important; }
+.stained-glass,.gold-glass { transition:box-shadow var(--dur-ui) var(--ease),border-color var(--dur-ui) var(--ease); }
+@media (hover:hover) and (pointer:fine) { .stained-glass:hover,.gold-glass:hover {box-shadow:var(--shadow-card-hover);border-color:$primary;} .stained-glass:hover .card-title::after,.gold-glass:hover .card-title::after {transform:scaleX(1);} }
+.pulse-btn { animation:none; }
+#light-candle-btn.d-lg-none { display:inline-flex !important; }

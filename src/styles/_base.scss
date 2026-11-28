@@ -1,61 +1,11 @@
-@view-transition {
-  navigation: auto;
-}
-
-html,
-body {
-  overflow-x: hidden;
-}
-
-html {
-  interpolate-size: allow-keywords;
-}
-
-body {
-  -webkit-font-smoothing: antialiased;
-  font-family: Inter, system-ui;
-  cursor: url('/circle-outline.svg'), auto;
-}
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--headings); // Playfair Display via Astro Font
-  font-weight: 400;
-}
-
-a,
-button,
-.btn,
-#donate-btn {
-  cursor: url('/circle-hover.svg'), auto;
-}
-
-:focus-visible {
-  outline: 2px solid $primary;
-  outline-offset: 2px;
-}
-
-.visually-hidden-focusable {
-  width: fit-content;
-  position: absolute;
-  top: 10vh;
-  left: 1rem;
-  padding: 10px;
-  color: white;
-  z-index: 111;
-}
-
-dialog {
-  border: none;
-  max-width: 90vw;
-  width: 400px;
-  color: $body-color;
-  background: $secondary;
-
-  &::backdrop {
-    background: rgba($dark, 0.7);
-  }
-}
-
-#donate {
-  scroll-margin-top: -3rem;
-}
+@view-transition { navigation:auto; }
+html,body { overflow-x:clip; }
+html { interpolate-size:allow-keywords; }
+body { -webkit-font-smoothing:antialiased;font-family:Inter,system-ui; }
+h1,h2,h3,h4,h5,h6 { font-family:var(--headings);font-weight:400; }
+:focus-visible { outline:2px solid $primary;outline-offset:2px; }
+.visually-hidden-focusable { width:fit-content;position:absolute;top:10vh;left:1rem;padding:10px;color:white;z-index:111; }
+.visually-hidden-focusable:not(:focus) { clip:rect(0,0,0,0);clip-path:inset(50%);height:1px;overflow:hidden;white-space:nowrap;width:1px; }
+dialog { border:none;max-width:90vw;width:400px;color:$body-color;background:$secondary; }
+dialog::backdrop { background:rgba($dark,.7); }
+#donate { scroll-margin-top:-3rem; }
