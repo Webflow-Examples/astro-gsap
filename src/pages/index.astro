@@ -92,7 +92,8 @@ const panels = [
     <!-- Beat 5 — Candle (signature moment) -->
     <section id="candle" class="scene scene-center bg-dark">
       <img src="/beat5-candle-lit.jpg" alt="" class="scene-bg grade" width="1000" height="1500" loading="lazy" decoding="async" />
-      <div class="container-wide px-3 px-lg-5 py-5 text-center">
+      <div class="candle-vignette" id="candle-vignette" aria-hidden="true"></div>
+      <div class="container-wide px-3 px-lg-5 py-5 text-center position-relative">
         <h2 class="mb-4">Light a candle for the brotherhood.</h2>
         <div class="candle-game">
           <p class="small mb-2" id="candle-prompt">Drag the candle onto the stand to light it</p>
@@ -108,6 +109,8 @@ const panels = [
               <div class="cs-flame" id="cs-flame"></div>
               <div class="cs-glow" id="cs-glow"></div>
               <div class="cs-wick"></div>
+              <span class="cs-ember"></span><span class="cs-ember"></span><span class="cs-ember"></span>
+              <span class="cs-ember"></span><span class="cs-ember"></span><span class="cs-ember"></span>
             </div>
           </div>
           <button type="button" id="candle-btn" class="btn btn-outline-light mt-3">Light the candle</button>

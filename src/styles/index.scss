@@ -253,6 +253,27 @@ body::after {
   pointer-events: none;
 }
 
+.candle-vignette {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 60%, transparent 0, black 55%);
+}
+
+.cs-ember {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffd700;
+  box-shadow: 0 0 6px 1px rgba(255, 165, 0, .8);
+  opacity: 0;
+  pointer-events: none;
+}
+
 // Back to top
 .back-to-top {
   position: fixed;

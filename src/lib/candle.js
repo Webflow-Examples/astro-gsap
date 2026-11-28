@@ -14,6 +14,7 @@ function initCandleGame() {
   const prompt = document.getElementById('candle-prompt');
   const msg = document.getElementById('candle-lit-msg');
   const btn = document.getElementById('candle-btn');
+  const vignette = document.getElementById('candle-vignette');
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let lit = false;
@@ -21,6 +22,17 @@ function initCandleGame() {
 
   function flicker() {
     gsap.to(flame, { scaleY: 1.12, scaleX: 0.88, duration: 0.5, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+    gsap.utils.toArray('.cs-ember').forEach((e, i) =>
+      gsap.timeline({ repeat: -1, repeatRefresh: true, delay: i * 0.7 })
+        .fromTo(e, { x: 0, y: 0, autoAlpha: 0, scale: 1 }, { autoAlpha: 1, duration: 0.3 })
+        .to(e, {
+          x: () => gsap.utils.random(-35, 35),
+          y: () => -gsap.utils.random(90, 170),
+          scale: 0,
+          autoAlpha: 0,
+          duration: () => gsap.utils.random(2, 3.5),
+          ease: 'power1.out',
+        }, 0.2));
     gsap.to(glow, { scale: 1.25, opacity: 0.55, duration: 1.8, repeat: -1, yoyo: true, ease: 'sine.inOut' });
   }
 
@@ -42,6 +54,7 @@ function initCandleGame() {
       .to(candle, { x, y, duration: d, ease: 'back.out(2)' })
       .to(flame, { opacity: 1, scale: 1, duration: d / 2 })
       .to(glow, { opacity: 1, scale: 1, duration: d })
+      .to(vignette, { opacity: 1, duration: animate ? 1.5 : 0 }, 0)
       .add(() => animate && flicker());
   }
 
