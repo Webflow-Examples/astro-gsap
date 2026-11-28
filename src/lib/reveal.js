@@ -1,46 +1,13 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
 gsap.registerPlugin(ScrollTrigger);
-
-function initDividers() {
-  const dividers = document.querySelectorAll('.divider');
-  dividers.forEach(div => {
-    gsap.fromTo(div,
-      { scaleX: 0 },
-      {
-        scaleX: 1,
-        duration: 1.5,
-        ease: 'var(--ease)',
-        scrollTrigger: {
-          trigger: div,
-          start: 'top 85%',
-          toggleActions: 'play none none reverse',
-        },
-      }
-    );
-  });
+function initReveals() {
+ const mm=gsap.matchMedia();
+ mm.add('(prefers-reduced-motion: no-preference)',()=>{
+  const ctx=gsap.context(()=>{
+   document.querySelectorAll('.divider').forEach(el=>gsap.fromTo(el,{scaleX:0},{scaleX:1,duration:1,ease:'var(--ease)',scrollTrigger:{trigger:el,start:'top 85%',toggleActions:'play none none reverse'}}));
+   document.querySelectorAll('[data-gsap-reveal]').forEach(el=>gsap.fromTo(el,{autoAlpha:0,y:20},{autoAlpha:1,y:0,duration:.7,ease:'var(--ease)',scrollTrigger:{trigger:el,start:'top 85%',toggleActions:'play none none reverse'}}));
+  }); return ()=>ctx.revert();
+ });
 }
-
-function initScrollReveal() {
-  const reveals = document.querySelectorAll('[data-gsap-reveal]');
-  reveals.forEach(el => {
-    gsap.fromTo(el,
-      { autoAlpha: 0, y: 30 },
-      {
-        autoAlpha: 1,
-        y: 0,
-        duration: 1,
-        ease: 'var(--ease)',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 85%',
-          toggleActions: 'play none none reverse',
-        },
-      }
-    );
-  });
-}
-
-initDividers();
-initScrollReveal();
+initReveals();

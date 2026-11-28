@@ -1,82 +1,17 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ScrambleTextPlugin from 'gsap/ScrambleTextPlugin';
-
-gsap.registerPlugin(ScrollTrigger, ScrambleTextPlugin);
-
-function initPinScene() {
-  const mm = gsap.matchMedia();
-
-  mm.add('(prefers-reduced-motion: no-preference)', () => {
-    const pinScene = document.querySelector('#turn');
-    if (!pinScene) return;
-
-    // Pin the scene
-    ScrollTrigger.create({
-      trigger: pinScene,
-      start: 'top top',
-      end: '+=200%',
-      pin: true,
-      pinSpacing: true,
-      anticipatePin: 1,
-    });
-
-    // Scramble text for 2025
-    const scrambleEl = pinScene.querySelector('[data-scramble]');
-    if (scrambleEl) {
-      gsap.to(scrambleEl, {
-        scrambleText: {
-          text: scrambleEl.getAttribute('data-scramble'),
-          chars: '0123456789',
-          revealDelay: 0.3,
-        },
-        duration: 1.5,
-        ease: 'var(--ease)',
-        scrollTrigger: {
-          trigger: pinScene,
-          start: 'top 60%',
-          toggleActions: 'play none none reverse',
-        },
-      });
-    }
-
-    // Draw line animation
-    const linePath = pinScene.querySelector('.draw-line');
-    if (linePath) {
-      gsap.fromTo(linePath,
-        { strokeDashoffset: 400 },
-        {
-          strokeDashoffset: 0,
-          duration: 1.8,
-          ease: 'var(--ease)',
-          scrollTrigger: {
-            trigger: pinScene,
-            start: 'top 50%',
-            toggleActions: 'play none none reverse',
-          },
-        }
-      );
-    }
-
-    // Fade in text content
-    const content = pinScene.querySelector('[data-scroll-reveal="text"]');
-    if (content) {
-      gsap.fromTo(content,
-        { autoAlpha: 0, y: 30 },
-        {
-          autoAlpha: 1,
-          y: 0,
-          duration: 1,
-          ease: 'var(--ease)',
-          scrollTrigger: {
-            trigger: pinScene,
-            start: 'top 55%',
-            toggleActions: 'play none none reverse',
-          },
-        }
-      );
-    }
-  });
+gsap.registerPlugin(ScrollTrigger,ScrambleTextPlugin);
+function initPinScene(){
+ const scene=document.querySelector('#turn'); if(!scene)return;
+ const mm=gsap.matchMedia();
+ mm.add('(prefers-reduced-motion: no-preference) and (min-width: 768px)',()=>{
+  const content=scene.querySelector('[data-scroll-reveal="text"]'),line=scene.querySelector('.draw-line'),year=scene.querySelector('[data-scramble]');
+  const tl=gsap.timeline({scrollTrigger:{trigger:scene,start:'top top',end:'+=150%',pin:true,scrub:.6,anticipatePin:1}});
+  if(content)tl.fromTo(content,{autoAlpha:0,y:24},{autoAlpha:1,y:0,duration:.35},0);
+  if(year)tl.to(year,{scrambleText:{text:year.getAttribute('data-scramble'),chars:'0123456789'},duration:.25},.1);
+  if(line)tl.fromTo(line,{strokeDashoffset:400},{strokeDashoffset:0,duration:.4},.55);
+  return ()=>{tl.scrollTrigger?.kill();tl.kill();};
+ });
 }
-
 initPinScene();
